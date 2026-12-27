@@ -62,8 +62,10 @@ const checks = [
   ["side-stripe", /\bborder-(?:l|r|s|e)-(?:[2-9]|\[)|border-(?:left|right|inline-start|inline-end):\s*[2-9]px/i],
   ["glass", /backdrop-blur|backdrop-filter/i],
   ["motion", /hover:scale-(?:10[5-9]|1[1-9]\d)|animate-(?:bounce|ping)|\b(?:spring|wiggle)\b|transition-all|transition:\s*all|transition-\[?(?:width|height|padding|margin)|transition:\s*(?:width|height|padding|margin)/i],
+  ["fake-status", /all systems operational|live database connected|systems? online/i],
+  ["dead-links", /href=["']#["']/i],
   ["fake-button", /<(?:div|span)[^>]*onClick/i],
-  ["fake-copy", /\b(?:lorem|ipsum|john doe|jane doe|acme|trusted by|seamless(?:ly)?|game-changing|cutting-edge|next-gen|empower|revolutioni[sz]e|supercharge|unlock the power|ai-powered)\b/i],
+  ["fake-copy", /\b(?:lorem|ipsum|john doe|jane doe|acme|trusted by|seamless(?:ly)?|game-changing|cutting-edge|next-gen|empower|revolutioni[sz]e|supercharge|unlock the (?:power|potential)|unleash|elevate your|take your \w+ to the next level|world-class|ai-powered)\b/i],
   ["vh", /\b(?:100vh|h-screen|min-h-screen)\b/],
   ["emoji", /(?![©®™↔-↙↩↪])\p{Extended_Pictographic}/u],
   ["slop-icons", /\bsparkles?\b|shield-?check|\bwand(?:-?2|-?sparkles)?\b|<(?:Rocket|Bot|Brain)\b/i],
@@ -72,7 +74,7 @@ const checks = [
   ["heavy-type", /\bfont-(?:bold|extrabold|black)\b|font-weight:\s*(?:[7-9]00|bold|bolder)\b/i, false, true],
   ["off-grid", offGrid, false, true],
   ["native", /<select\b|type=["'](?:checkbox|radio|date|time|range|color)["']/i, false, true],
-  ["dead-links", /href=["']#["']/i, false, true],
+  ["claims", /\b\d[\d,.]*[km]?\+\s*(?:happy|users|customers|students|teams|downloads|companies)|\b[45](?:\.\d)?\s*\/\s*5\b/i, false, true],
   ["copy-tells", /\bwelcome back\b|>\s*[^<>{}=]*\w!\s*(?:<|$)/i, false, true]
 ];
 

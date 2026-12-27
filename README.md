@@ -4,6 +4,10 @@ A design skill for AI coding agents. It helps an AI make websites and apps that 
 
 Most "anti-slop" rules only tell the AI what to avoid. The result is clean, but every page looks the same. This skill also makes the AI find real inspiration and come up with its own idea.
 
+## Why I made it
+
+I am Anamel Yilma. I kept getting the same AI-looking pages, so I put a lot of work into my own rules: what to ban, what to do instead, and how to push an AI toward a real idea. This skill combines two of my design skills into one, with strict AI-slop rules and strong design guidance together.
+
 ## What it does
 
 1. **Understands** the product, its users and its real brand.
@@ -69,5 +73,7 @@ The scanner finds patterns in code. It cannot tell you whether a design is good,
 ## Credits and license
 
 Made by [Anamel Yilma](https://github.com/AnamelYilma). MIT license.
+
+Inspired by [impeccable](https://github.com/pbakaus/impeccable) and [ui-ux-pro-max](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill).
 
 Parts of the craft and visuals guides, and the Direction format, are adapted from [unslop](https://github.com/heydamir/unslop) by Damir Sokolovsky, under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). They were rewritten and modified.

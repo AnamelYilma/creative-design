@@ -27,6 +27,9 @@ for (const [rule, line] of [
   ["slop-icons", '<i data-lucide="sparkles"></i>'],
   ["slop-icons", "<ShieldCheck />"],
   ["fake-copy", "<p>A seamless experience</p>"],
+  ["fake-copy", "<p>Elevate your workflow</p>"],
+  ["fake-status", "<p>All systems operational</p>"],
+  ["dead-links", '<a href="#">Docs</a>'],
   ["fake-button", '<div onClick={go}>Go</div>'],
 ]) test(`scanner fails on ${rule}: ${line}`, (t) => {
   const dir = tmp(t);

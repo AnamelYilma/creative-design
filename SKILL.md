@@ -23,6 +23,23 @@ Two failures to avoid:
 
 A user can lift any ban by naming the thing they want. Words like "modern", "premium" or "make it pop" lift nothing.
 
+## Hard bans
+
+These apply to every change, even a one-line edit. Only the user can lift one, by naming it.
+
+1. No gradients, gradient text, mesh, aurora, glow or glass cards.
+2. No pills, badges, chips or small uppercase labels used as decoration.
+3. No row of three or more equal feature cards, no card inside a card, no icon in a colored square.
+4. No default "text left, product card right" hero, and no template landing page order.
+5. No default Tailwind colors, raw colors in components, or pale tinted brand boxes.
+6. No sparkles, shield-check, wand, robot or rocket icons, and no emoji as icons.
+7. No buzzwords, invented numbers, fake reviews, fake logos, fake status or dead links.
+8. No colored side stripes, bouncing, `hover:scale-105` or `transition-all`.
+
+If you cannot meet a ban, stop and ask. Never skip it silently, and never bring back something the user already rejected. When you edit a component, clean the banned patterns in that whole file.
+
+Passing the bans is only the minimum. The design still has to pass the five tests in Step 5.
+
 ## Pick the path
 
 | Task | Path |
@@ -95,7 +112,11 @@ node <skill>/scripts/contrast-check.mjs <tokens.css>  # only if you used assets/
 node <skill>/scripts/shots.mjs <url-or-html-file>     # needs playwright in the project
 ```
 
-A scan hit is a lead. Fix it, or name it and say why it stays. A clean scan does not mean a good design, so open the screenshots and answer these:
+- **FAIL** must reach zero. The only exceptions are something the user asked for by name, a part of the real brand, a dark scrim or image fade described in `references/visuals.md`, or a clear false match. Name each one in the report.
+- **REVIEW** hits need a look. Fix each one or give the reason it stays.
+- If hits remain after three rounds, report exactly what remains. Do not call the design clean.
+
+A clean scan does not mean a good design, so open the screenshots and answer these:
 
 1. **Swap test.** Put a competitor's name on it. Does it still fit? Then the idea is too weak. Go back to Step 3.
 2. **Memory test.** Look for three seconds, then look away. Can you name one specific thing you saw?
