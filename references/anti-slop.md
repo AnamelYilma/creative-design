@@ -33,6 +33,8 @@ Avoiding the old clichés led to new ones. Treat these as slop too when nothing 
 - Near-black page with one acid green or orange accent.
 - Everything in monospace with `[01]` numbering and thin grid lines.
 - Newspaper layout with hairlines everywhere and no reason to be a newspaper.
+- One huge headline alone on a flat color, with half the screen blank.
+- A strong hero, then a plain list and a plain form with none of its idea.
 - One word of the headline in italic serif.
 - A row of small meta labels around the hero: location, year, version, status.
 

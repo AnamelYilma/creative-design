@@ -14,8 +14,14 @@ I am Anamel Yilma. I kept getting the same AI-looking pages, so I put a lot of w
 2. **Researches** 6 to 10 real websites, including some from outside your category.
 3. **Rejects its first ideas,** because every AI has the same ones.
 4. **Shows you three different directions** and waits for your choice.
-5. **Builds** one strong idea and keeps everything else quiet.
+5. **Builds** one strong idea through every section, with few words and a lot worth seeing.
 6. **Checks** the result with a scanner, a contrast check and screenshots.
+
+## Example
+
+[![A playable piano with the crooked headline "I tune pianos"](examples/piano-tuner/preview.png)](examples/piano-tuner)
+
+A page for a made-up piano tuner. The page is a piano with three sour notes, and the visitor finds and tunes them. The year is drawn as strings, and the booking calendar is a keyboard. To try it, download the repository and open `examples/piano-tuner/index.html`.
 
 ## Install
 

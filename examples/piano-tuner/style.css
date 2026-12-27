@@ -1,0 +1,141 @@
+* { box-sizing: border-box; margin: 0; }
+html { scroll-behavior: smooth; }
+body { --edge: clamp(20px, 4vw, 64px); font: 400 18px/1.45 "Hanken Grotesk", sans-serif; color: var(--ivory); background: var(--lacquer); --ring: var(--ivory); }
+h1, h2, h3, .month { font-family: "Besley", serif; font-weight: 800; }
+h2 { font-size: clamp(40px, 6.4vw, 104px); line-height: 1.08; letter-spacing: -.03em; text-wrap: balance; }
+h3 { font-size: clamp(28px, 3vw, 44px); line-height: 1.1; }
+button, input { font: inherit; color: inherit; }
+button { cursor: pointer; }
+svg { display: block; }
+fieldset { border: 0; padding: 0; min-width: 0; }
+legend { padding: 0; }
+:focus-visible { outline: 3px solid var(--ring); outline-offset: 3px; }
+.hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+
+.solid { display: inline-grid; place-items: center; min-height: 48px; padding: 0 24px; border: 0; border-radius: var(--radius-sm); background: var(--plate); color: var(--lacquer); font-weight: 500; text-decoration: none; white-space: nowrap; }
+.solid:hover { background: var(--plate-lit); }
+button:active, .solid:active { transform: scale(.98); }
+
+input[type="range"] { appearance: none; display: block; width: 100%; height: 48px; background: none; cursor: grab; }
+input[type="range"]::-webkit-slider-runnable-track { height: 2px; background: currentColor; }
+input[type="range"]::-moz-range-track { height: 2px; background: currentColor; }
+input[type="range"]::-webkit-slider-thumb { appearance: none; width: 32px; height: 32px; margin-top: -15px; border: 0; border-radius: 4px; background: var(--plate); transform: rotate(var(--turn, 0deg)); }
+input[type="range"]::-moz-range-thumb { width: 32px; height: 32px; border: 0; border-radius: 4px; background: var(--plate); transform: rotate(var(--turn, 0deg)); }
+
+/* 1. The piano */
+.piano { height: 100dvh; min-height: 560px; display: grid; grid-template-rows: minmax(0, 1fr) auto clamp(128px, 25dvh, 230px); overflow: clip; }
+.stage { position: relative; overflow: clip; background: var(--wood); touch-action: pan-y; }
+.stage svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+#front { pointer-events: none; }
+h1 { position: absolute; inset: 25% 0 auto; text-align: center; white-space: nowrap; font-size: min(13.4vw, 40dvh); line-height: .84; letter-spacing: -.035em; color: var(--lacquer); user-select: none; }
+h1 span { display: inline-block; transition: transform 400ms var(--ease); }
+h1 .word { white-space: nowrap; }
+.plate { fill: var(--plate); }
+.plate-edge { fill: none; stroke: var(--plate-lit); stroke-width: 5; }
+.hole { fill: var(--wood-dark); stroke: var(--plate-cut); stroke-width: 4; }
+.grain { fill: none; stroke: var(--wood-dark); stroke-width: 2; }
+.bridge { fill: none; stroke: var(--copper); stroke-width: 20; stroke-linecap: round; }
+.felt-strip { fill: var(--felt); }
+.string { fill: none; stroke: var(--steel); stroke-width: 1.6; }
+.string.bass { stroke: var(--copper); stroke-width: 4.5; }
+.string.sour { stroke: var(--felt); stroke-width: 3.5; }
+.pin-head { fill: var(--steel); stroke: var(--lacquer); stroke-width: 2; }
+.sour-pin { fill: var(--felt); }
+.shank { stroke: var(--ivory-dim); stroke-width: 5; }
+.hammer { fill: var(--ivory); }
+.hammer-core { fill: var(--felt); }
+
+.fallboard { display: flex; align-items: center; gap: 12px 24px; min-height: 76px; padding: 12px var(--edge); background: var(--lacquer); border-bottom: 8px solid var(--felt); }
+#say { flex: 1; font: 600 clamp(18px, 1.7vw, 24px)/1.25 "Besley", serif; }
+.tuner { flex: 1 1 240px; display: flex; align-items: center; gap: 16px; }
+.tuner[hidden] { display: none; }
+.tuner label { white-space: nowrap; }
+#tune { min-height: 48px; padding: 0 20px; border: 2px solid var(--plate); border-radius: var(--radius-sm); background: none; font-weight: 500; white-space: nowrap; }
+#tune:hover { background: var(--plate); color: var(--lacquer); }
+
+.keys { position: relative; background: var(--lacquer); touch-action: manipulation; }
+.key { position: absolute; top: 0; padding: 0; border: 0; transform-origin: top; transition: transform 90ms var(--ease); }
+.key.white { height: 100%; background: var(--ivory); border-right: 1px solid var(--lacquer); border-bottom: 10px solid var(--ivory-dim); border-radius: 0 0 6px 6px; }
+.key.black { z-index: 1; height: 62%; background: var(--lacquer); border: 3px solid var(--lacquer); border-top: 0; border-bottom: 12px solid var(--wood-dark); border-radius: 0 0 5px 5px; }
+.key.down { transform: scaleY(.955); }
+.key.white.down { background: var(--plate-lit); }
+.key.black.down { background: var(--plate); }
+.key:focus-visible { outline-color: var(--felt); outline-offset: -6px; z-index: 2; }
+.key.black:focus-visible { outline-color: var(--ivory); }
+
+/* 2. The year */
+.year { position: relative; height: min(100dvh, 900px); min-height: 640px; background: var(--baize); overflow: clip; }
+.year-words { position: absolute; z-index: 2; left: var(--edge); right: var(--edge); top: clamp(32px, 6dvh, 64px); display: grid; grid-template-columns: 1.4fr 1fr; gap: 16px 48px; align-items: end; }
+#year-text { font-size: clamp(18px, 1.6vw, 24px); min-height: 4.4em; max-width: 34ch; }
+.month { position: absolute; left: 0; right: 0; bottom: 116px; text-align: center; font-size: min(26vw, 146vw / var(--len, 7)); line-height: .9; letter-spacing: -.05em; color: var(--lacquer); }
+#harp { position: absolute; inset: 0; width: 100%; height: 100%; }
+.wk { stroke: var(--ivory); stroke-width: 2; }
+.wk.on { stroke: var(--plate-lit); stroke-width: 7; }
+.wk-pin { fill: var(--plate); }
+.wk-weight { fill: var(--felt); }
+.wk-weight.on { fill: var(--plate-lit); }
+.rail { fill: var(--plate); }
+.scrub { position: absolute; z-index: 2; left: var(--edge); right: var(--edge); bottom: 16px; display: flex; align-items: center; gap: 24px; }
+.scrub label { white-space: nowrap; }
+
+/* 3. The tools */
+.tools { background: var(--plate); color: var(--lacquer); --ring: var(--lacquer); padding: clamp(64px, 8vw, 128px) 0 0; overflow: clip; display: grid; grid-template-columns: 1.35fr 1fr; grid-template-areas: "title fork" "lever fork" "felt fork"; }
+.tools h2 { grid-area: title; font-size: clamp(40px, 5.2vw, 84px); padding: 0 0 0 var(--edge); }
+.tool p { font-size: clamp(18px, 1.5vw, 22px); max-width: 28ch; margin-top: 8px; }
+.lever { grid-area: lever; padding: 48px 0; }
+.lever svg { width: 100%; }
+.lever div { padding: 16px var(--edge) 0; }
+.felt { grid-area: felt; overflow: clip; background: var(--lacquer); color: var(--ivory); }
+.felt svg { width: 100%; min-width: 760px; }
+.felt div { padding: 24px var(--edge) 48px; }
+.fork { grid-area: fork; background: var(--felt); color: var(--ivory); display: grid; grid-template-rows: 1fr auto; margin-top: calc(-1 * clamp(64px, 8vw, 128px)); padding: 48px 32px; --ring: var(--ivory); }
+.fork button { display: grid; place-items: center; border: 0; background: none; border-radius: var(--radius-lg); }
+.fork svg { height: min(78dvh, 720px); max-width: 100%; overflow: visible; }
+.fork div { padding: 24px 16px 0; }
+.t-wood { fill: var(--wood); } .t-brass { fill: var(--plate-cut); } .t-steel { fill: var(--steel); } .t-dark { fill: var(--lacquer); } .t-felt { fill: var(--felt); }
+.t-line { stroke: var(--wood-dark); stroke-width: 5; }
+.t-strings { stroke: var(--steel); stroke-width: 5; }
+.t-ring { fill: none; stroke: var(--plate-lit); stroke-width: 6; stroke-linecap: round; opacity: .35; transition: opacity 220ms var(--ease); }
+.ringing .t-ring { opacity: 1; }
+
+/* 4. Booking */
+.book { padding-top: clamp(64px, 8vw, 120px); }
+.book h2 { padding: 0 var(--edge); }
+.days { position: relative; margin-top: 48px; display: grid; grid-template-columns: repeat(14, 1fr); height: clamp(280px, 48dvh, 460px); border-top: 10px solid var(--felt); }
+.day { position: relative; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; padding-bottom: 24px; background: var(--ivory); color: var(--lacquer); border-right: 1px solid var(--lacquer); border-bottom: 12px solid var(--ivory-dim); border-radius: 0 0 8px 8px; cursor: pointer; transform-origin: top; transition: transform 90ms var(--ease); }
+.day input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.day b { font: 800 clamp(28px, 3vw, 48px)/1 "Besley", serif; }
+.day:has(:checked) { background: var(--plate); transform: scaleY(.965); }
+.day:has(:focus-visible) { outline: 4px solid var(--felt); outline-offset: -10px; }
+.day.sharp::before { content: ""; position: absolute; z-index: 1; top: 0; right: -31%; width: 60%; height: 56%; background: var(--lacquer); border-bottom: 12px solid var(--wood-dark); border-radius: 0 0 6px 6px; pointer-events: none; }
+.book .error { padding: 12px var(--edge) 0; min-height: 40px; color: var(--plate-lit); }
+.rest { display: grid; grid-template-columns: 1.4fr auto auto; gap: 32px 48px; align-items: end; padding: 24px var(--edge) 0; }
+.field { position: relative; }
+.field label, .kind legend { display: block; margin-bottom: 8px; font-weight: 500; }
+.field input { width: 100%; height: 56px; padding: 0 4px; border: 0; border-bottom: 2px solid var(--ivory); background: none; font-size: 24px; }
+.field .error { position: absolute; top: 100%; padding: 8px 0 0; }
+.kind { display: flex; gap: 24px; }
+.kind label { display: flex; align-items: center; gap: 12px; min-height: 56px; cursor: pointer; }
+.kind input { width: 24px; height: 24px; accent-color: var(--plate); }
+.rest .solid { min-height: 56px; padding: 0 32px; }
+#sent { padding: 48px var(--edge) 64px; min-height: 140px; }
+
+@media (max-width: 860px) {
+  .fallboard { flex-wrap: wrap; }
+  #say, .tuner { flex: 1 0 100%; }
+  #tune, .fallboard .solid { flex: 1; }
+  h1 { inset: 21% 0 auto; white-space: normal; font-size: min(27vw, 21dvh); }
+  h1 .word:last-child { display: block; }
+  .year-words { grid-template-columns: 1fr; }
+  .month { bottom: 140px; }
+  .scrub { display: block; }
+  .tools { grid-template-columns: 1fr; grid-template-areas: "title" "lever" "felt" "fork"; }
+  .lever svg { width: 170%; margin-left: -70%; }
+  .fork { margin-top: 0; }
+  .fork svg { height: 60dvh; }
+  .days { grid-template-columns: repeat(7, 1fr); height: 480px; }
+  .rest { grid-template-columns: 1fr; }
+  .rest .solid { justify-self: start; }
+}
+@media (max-width: 480px) { .day { font-size: 14px; } }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } h1 span, .key, .day { transition: none; } }

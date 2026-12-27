@@ -23,6 +23,8 @@ Find 6 to 10 current references. Open them. Do not describe sites from memory.
 2. **Two or three from galleries:** godly.website, awwwards.com, siteinspire.com, land-book.com, onepagelove.com, lapa.ninja, httpster.net, minimal.gallery, and mobbin.com for apps.
 3. **At least two from outside the category.** A museum, a train timetable, a cookbook, a film title, a record sleeve, a field guide, a scientific instrument. Original ideas usually come from here, because competitors only copy each other.
 
+Many sites block automated browsers, time out or load blank. A reference counts only when you saw its content. Replace the ones that failed. If you still have fewer than six after two rounds, continue and tell the user how many you really saw.
+
 Write one line for each:
 
 `name, url, structure, the one thing that works, what NOT to take`
@@ -36,6 +38,7 @@ Combine traits from different references. If your page looks like one single ref
 3. **Cross the world with the interface.** Take one item from the list and one job on the page, and ask how the first could do the second. The bakery's opening hours become a day of baking: the page shows what is coming out of the oven at the hour you visit.
 4. **Keep the idea that explains something.** A good big idea shows what the product does. If it is only decoration, choose another.
 5. **Reduce it.** Say it in one sentence. If you need two, it is two ideas. Drop one.
+6. **Grow it.** Ask what every section becomes in that world. What is the calendar, the price list, the form, the footer? If the idea only works for the headline, it is an effect, not an idea. Choose a bigger one.
 
 Useful questions when you are stuck:
 
@@ -78,6 +81,7 @@ Big idea:     <one sentence>
 First screen: <what the visitor sees and can do>
 Structure:    <from the catalog, or your own>
 Inspired by:  <reference and url>, <reference and url>
+Other sections: <what each one becomes in the same world>
 Why it fits:  <one line>
 Risk:         <one line>
 ```

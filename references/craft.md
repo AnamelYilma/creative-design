@@ -62,6 +62,7 @@ Finish each pass across the whole screen before the next one.
 - Loading uses a skeleton that does not jump. Empty says what to do next. Error uses human words and offers a retry.
 - Slow jobs show honest progress: accepted, working, done or failed.
 - Form controls are styled to match the design. Start from the native element and keep its keyboard behavior. Build a custom one only when it is just as accessible.
+- A focus ring must not cover the label or the error text. Leave at least 8px around each control.
 - Touch targets are at least 44px. Use `100dvh`, not `100vh`.
 - Charts: one main chart leads. One accent marks what matters and the rest is neutral. Trend is a line, comparison is bars, share is one stacked bar.
 

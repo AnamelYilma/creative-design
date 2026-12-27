@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>I tune pianos</title>
+<meta name="description" content="Piano tuning at your home. This page is a piano with three sour notes. Find them and tune them.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Besley:wght@600;800&family=Hanken+Grotesk:wght@400;500&display=swap">
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <section class="piano" aria-labelledby="title">
+    <div class="stage" id="stage">
+      <svg id="back" aria-hidden="true"></svg>
+      <h1 id="title" aria-label="I tune pianos"></h1>
+      <svg id="front" aria-hidden="true"></svg>
+    </div>
+    <div class="fallboard">
+      <p id="say" role="status">Three notes are sour. Play the keys and find them.</p>
+      <div class="tuner" id="tuner" hidden>
+        <label for="pin" id="pin-label">Turn the pin</label>
+        <input id="pin" type="range" min="-10" max="10" step="0.5">
+      </div>
+      <button id="tune" type="button">Play a tune</button>
+      <a class="solid" href="#book">Book a tuning</a>
+    </div>
+    <div class="keys" id="keys" role="group" aria-label="Piano keys. Use the arrow keys to move, Enter to play."></div>
+  </section>
+
+  <section class="year" aria-labelledby="year-title">
+    <div class="year-words">
+      <h2 id="year-title">Your piano breathes</h2>
+      <p id="year-text"></p>
+    </div>
+    <p class="month" id="month" aria-hidden="true"></p>
+    <svg id="harp" aria-hidden="true"></svg>
+    <div class="scrub"><label for="week">Move through the year in a heated home</label>
+      <input id="week" type="range" min="0" max="51" value="3"></div>
+  </section>
+
+  <section class="tools" aria-labelledby="tools-title">
+    <h2 id="tools-title">Three tools and a pair of ears</h2>
+    <div class="tool lever">
+      <svg viewBox="0 0 1400 210" aria-hidden="true">
+        <path class="t-wood" d="M0 78C120 62 300 62 470 84L640 92V126L470 134C300 156 120 156 0 140Z"/>
+        <path class="t-line" d="M60 72V146M84 71V147M108 70V148"/>
+        <path class="t-brass" d="M640 84H704V134H640Z"/>
+        <path class="t-steel" d="M704 98H1236V120H704Z"/>
+        <path class="t-steel" d="M1220 60H1310V200H1220Z"/>
+        <path class="t-dark" d="M1242 160H1288V200H1242Z"/>
+        <path class="t-brass" d="M1208 48H1322V78H1208Z"/>
+      </svg>
+      <div><h3>The lever</h3><p>It turns a pin by less than you can see. You can hear it.</p></div>
+    </div>
+    <div class="tool felt">
+      <svg viewBox="0 0 1240 300" aria-hidden="true">
+        <path class="t-strings" d="M92 0V300M148 0V300M292 0V300M348 0V300M492 0V300M548 0V300M692 0V300M748 0V300M892 0V300M948 0V300M1092 0V300M1148 0V300"/>
+        <path class="t-felt" d="M-20 110H50C86 110 86 60 120 60S154 110 190 110H250C286 110 286 60 320 60S354 110 390 110H450C486 110 486 60 520 60S554 110 590 110H650C686 110 686 60 720 60S754 110 790 110H850C886 110 886 60 920 60S954 110 990 110H1050C1086 110 1086 60 1120 60S1154 110 1190 110H1260V190H1190C1154 190 1154 140 1120 140S1086 190 1050 190H990C954 190 954 140 920 140S886 190 850 190H790C754 190 754 140 720 140S686 190 650 190H590C554 190 554 140 520 140S486 190 450 190H390C354 190 354 140 320 140S286 190 250 190H190C154 190 154 140 120 140S86 190 50 190H-20Z"/>
+        <path class="t-strings" d="M120 0V300M320 0V300M520 0V300M720 0V300M920 0V300M1120 0V300"/>
+      </svg>
+      <div><h3>The felt</h3><p>Most notes have three strings. Felt hushes two, so I hear one.</p></div>
+    </div>
+    <div class="tool fork">
+      <button type="button" id="fork" aria-label="Strike the tuning fork">
+        <svg viewBox="0 0 300 640" aria-hidden="true">
+          <path class="t-ring" d="M44 60Q14 180 44 300M20 80Q-8 180 20 280M256 60Q286 180 256 300M280 80Q308 180 280 280"/>
+          <path class="t-steel" d="M76 20H116V330C116 366 184 366 184 330V20H224V336C224 392 190 408 168 414V560H132V414C110 408 76 392 76 336Z"/>
+          <circle class="t-steel" cx="150" cy="584" r="34"/>
+        </svg>
+      </button>
+      <div><h3>The fork</h3><p>Strike it. That is A, 440 times a second. Every other note starts here.</p></div>
+    </div>
+  </section>
+
+  <section class="book" id="book" aria-labelledby="book-title">
+    <form id="form" novalidate>
+      <h2 id="book-title">Press the days you are home</h2>
+      <fieldset class="days" id="days" aria-describedby="days-error"><legend class="hidden">Days in the next two weeks</legend></fieldset>
+      <p class="error" id="days-error"></p>
+      <div class="rest">
+        <div class="field"><label for="place">Where is the piano?</label>
+          <input id="place" name="place" autocomplete="address-level2" required aria-describedby="place-error"><p class="error" id="place-error"></p></div>
+        <fieldset class="kind"><legend>What kind is it?</legend>
+          <label><input type="radio" name="kind" value="Upright" checked>Upright</label>
+          <label><input type="radio" name="kind" value="Grand">Grand</label></fieldset>
+        <button class="solid" type="submit">Write the email</button>
+      </div>
+      <p id="sent" role="status"></p>
+    </form>
+  </section>
+</main>
+<script src="app.js"></script>
+</body>
+</html>
